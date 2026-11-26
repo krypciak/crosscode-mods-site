@@ -1,4 +1,4 @@
-import { serverConfig } from "./server-config"
+import { serverConfig } from './server-config'
 
 if (!serverConfig.githubClientSecret) throw new Error('GITHUB_CLIENT_SECRET environment variable not set!')
 
