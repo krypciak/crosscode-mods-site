@@ -11,6 +11,11 @@ for (const branchName in branches) {
     if (!branchTokens[branchName]) console.warn('warn: branch', branchName, 'has no github token configured')
 }
 
+Branch.fetch = async config => {
+    await setupRepoIfNecessary()
+    return JSON.parse(await readGit(config.branch, 'npDatabase.json'))
+}
+
 const repoDir = './CCModDB'
 const fetchRepoUpdatesFromInternet = true
 const masterBranch = 'master'

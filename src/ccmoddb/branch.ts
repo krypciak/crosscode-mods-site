@@ -1,6 +1,13 @@
 import type { Package, PackageDB } from 'ccmoddb/build/src/types'
 import gt from 'semver/functions/gt'
 
+async function fetchWeb(config: BranchConfig): Promise<PackageDB> {
+    const { owner, repoName, branch } = config
+    const res = await fetch(`https://raw.githubusercontent.com/${owner}/${repoName}/${branch}/npDatabase.json`)
+    if (!res.ok) throw new Error(`Failed to fetch ${branch}: ${res.status}`)
+    return (await res.json()) as PackageDB
+}
+
 interface BranchConfig {
     owner: string
     repoName: string
@@ -10,17 +17,12 @@ interface BranchConfig {
 export class Branch {
     private cached?: Promise<PackageDB>
 
+    static fetch = fetchWeb
+
     constructor(public config: BranchConfig) {}
 
-    private async fetch(): Promise<PackageDB> {
-        const { owner, repoName, branch } = this.config
-        const res = await fetch(`https://raw.githubusercontent.com/${owner}/${repoName}/${branch}/npDatabase.json`)
-        if (!res.ok) throw new Error(`Failed to fetch ${branch}: ${res.status}`)
-        return (await res.json()) as PackageDB
-    }
-
     async getDb(): Promise<PackageDB> {
-        return (this.cached ??= this.fetch())
+        return (this.cached ??= Branch.fetch(this.config))
     }
 
     async getDbs(): Promise<PackageDB[]> {
@@ -74,7 +76,7 @@ const multi = new Branch({
     owner: 'krypciak',
     repoName: 'CCModDB',
     branch: 'multi',
-    parent: stable
+    parent: stable,
 })
 
 export const branches: Record<string, Branch> = Object.fromEntries(
