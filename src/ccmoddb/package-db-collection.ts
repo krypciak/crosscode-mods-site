@@ -14,6 +14,12 @@ export class PackageDbCollection {
         return pkg
     }
 
+    getAllPackageHighestVersionList(): Package[] {
+        const modIds = new Set<string>(...this.dbs.map(db => Object.keys(db)))
+        console.log(modIds)
+        return [...modIds].map(modId => this.getHighestVersionPackageAvailable(modId)).filter(Boolean) as Package[]
+    }
+
     private findHighestVersionPackageAvailable(modId: string): Package | undefined {
         const packages: Package[] = []
         for (const db of this.dbs) {

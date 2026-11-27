@@ -1,23 +1,9 @@
 import { stat, writeFile } from 'fs/promises'
 import { Branch } from '../ccmoddb/branch'
-import { branches } from '../ccmoddb/branch-list'
 import { $ } from 'bun'
 import type { InputLocation, InputLocations, PackageDB } from 'ccmoddb/build/src/types'
 import type { ModPublishRequest } from '../ccmoddb/mod-publish-request'
 import type { CCModDBTestResults } from '../server-endpoints'
-import { serverConfig } from './server-config'
-
-const branchTokens: Record<string, string> = serverConfig.githubBranchTokens
-for (const branchName in branches) {
-    if (!branchTokens[branchName]) console.warn('warn: branch', branchName, 'has no github token configured')
-}
-
-for (const branch of Object.values(branches)) {
-    branch.fetchFunctions.unshift(async config => {
-        await setupRepoIfNecessary()
-        return JSON.parse(await readGit(config.branch, 'npDatabase.json'))
-    })
-}
 
 const repoDir = './CCModDB'
 const fetchRepoUpdatesFromInternet = true
@@ -33,7 +19,7 @@ function getRemoteUrlOfBranch(branch: Branch): string {
     return `https://github.com/${branch.config.owner}/${branch.config.repoName}.git`
 }
 
-async function setupRepo() {
+async function setupRepo(branches: Record<string, Branch>) {
     console.log('setting up repo')
     if (!(await fileExists(repoDir))) {
         const stable = Object.values(branches)[0]
@@ -93,8 +79,8 @@ async function setupRepo() {
     console.log('repo setup done')
 }
 
-async function setupRepoIfNecessary() {
-    return (repoSetupPromise ??= setupRepo())
+async function setupRepoIfNecessary(branches: Record<string, Branch>) {
+    return (repoSetupPromise ??= setupRepo(branches))
 }
 
 async function runCCModDBTest(branch: Branch): Promise<CCModDBTestResults> {
@@ -186,7 +172,7 @@ function addOrUpdateLocation(locations: InputLocations, request: ModPublishReque
     }
 }
 
-async function runCCModDBStart(branch: Branch, changedModIds: string[]) {
+async function runCCModDBStart(branch: Branch, changedModIds: string[], githubReadOnlyToken: string) {
     console.log('running CCModDB start')
     try {
         const text = await $`bun run --silent start '${changedModIds.join(',')}'`
@@ -194,7 +180,7 @@ async function runCCModDBStart(branch: Branch, changedModIds: string[]) {
             .env({
                 ...process.env,
                 BRANCH: branch.config.branch,
-                GITHUB_TOKEN: serverConfig.githubGeneralReadOnlyToken,
+                GITHUB_TOKEN: githubReadOnlyToken,
             })
             .text()
 
@@ -208,21 +194,23 @@ async function runCCModDBStart(branch: Branch, changedModIds: string[]) {
     }
 }
 
-async function pushCommit(branch: Branch) {
+async function pushCommit(branch: Branch, token: string) {
     console.log('pushing commit')
-    const token = branchTokens[branch.getName()] ?? 'bad_token'
     const url = `https://x-access-token:${token}@github.com/${branch.config.owner}/${branch.config.repoName}`
     await $`git push ${url} ${branch.config.branch}:${branch.config.branch}`.cwd(repoDir)
 }
 
 export async function handleCCModDBAddCommitCheckPush(
     branch: Branch,
-    request: ModPublishRequest
+    branches: Record<string, Branch>,
+    request: ModPublishRequest,
+    branchToken: string,
+    githubReadOnlyToken: string
 ): Promise<{ success: true } | { success: false; error: unknown; testResults?: CCModDBTestResults }> {
     console.log('=== handleCCModDBAddCommitCheckPush ===')
     console.log('branch:', branch.getName(), 'modUrl:', request.modUrl)
 
-    await setupRepoIfNecessary()
+    await setupRepoIfNecessary(branches)
 
     const inputLocations = await readInputLocations(branch)
 
@@ -236,12 +224,12 @@ export async function handleCCModDBAddCommitCheckPush(
             `Mod: ${request.ccmod.id} ${request.ccmod.version!} (#${request.requestId})`
         )
 
-        await runCCModDBStart(branch, changedModIds)
+        await runCCModDBStart(branch, changedModIds, githubReadOnlyToken)
 
         testResults = await runCCModDBTest(branch)
         if (testResults.exitCode != 0) throw new Error('tests didnt pass')
 
-        await pushCommit(branch)
+        await pushCommit(branch, branchToken)
     } catch (error) {
         try {
             await $`git checkout ${branch.config.branch}`.cwd(repoDir)

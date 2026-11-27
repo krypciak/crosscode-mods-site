@@ -1,5 +1,5 @@
 import { KeyValueStoreInMemory } from '../cache'
-import { branches } from '../ccmoddb/branch-list'
+import { getDefaultBranches } from '../ccmoddb/branch-list'
 import { ccmodCheck } from '../ccmoddb/ccmod-check'
 import {
     ccmodModPublishCheck,
@@ -23,6 +23,15 @@ import { readFile, rename, unlink } from 'node:fs/promises'
 import { handleCCModDBAddCommitCheckPush } from './ccmoddb-interface'
 import { checkModArchiveUrl } from './handle-github-download'
 import { isUserInTheAllowedUsersList } from './allowed-users'
+import { Branch } from '../ccmoddb/branch'
+import { serverConfig } from './server-config'
+
+const branches = getDefaultBranches([Branch.fetchWeb])
+
+const branchTokens: Record<string, string> = serverConfig.githubBranchTokens
+for (const branchName in branches) {
+    if (!branchTokens[branchName]) console.warn('warn: branch', branchName, 'has no github token configured')
+}
 
 const githubUserInfoCache = new KeyValueStoreInMemory<string, GithubUserInfo>(1000 * 60 * 60 * 8)
 const githubRepoInfoCache = new KeyValueStoreInMemory<string, GithubRepoInfo>(1000 * 60 * 60 * 8)
@@ -194,7 +203,8 @@ export async function handleModPublishRequestAction(req: Request): Promise<Respo
             if (!actionType) throw new Error('missing "actionType" query parameter')
             if (actionType != 'accept' && actionType != 'reject') throw new Error('invalid "actionType" value')
 
-            const branch = branches[request.branchName]
+            const branchName = request.branchName
+            const branch = branches[branchName]
 
             const userInfo = await getUserInfo(token, githubUserInfoCache)
             if (!userInfo) throw new Error('user info fetch failed, invalid github token?')
@@ -220,7 +230,13 @@ export async function handleModPublishRequestAction(req: Request): Promise<Respo
                     )
                 }
 
-                const res = await handleCCModDBAddCommitCheckPush(branch, request)
+                const res = await handleCCModDBAddCommitCheckPush(
+                    branch,
+                    branches,
+                    request,
+                    branchTokens[branchName],
+                    serverConfig.githubGeneralReadOnlyToken
+                )
                 if (!res.success) {
                     if (res.testResults) return Response.json(res.testResults, { status: 409 })
                     throw res.error

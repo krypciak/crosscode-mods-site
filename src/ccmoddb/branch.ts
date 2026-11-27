@@ -6,6 +6,7 @@ export interface BranchConfig {
     branch: string
     parent?: Branch
 }
+export type BranchFetchFunc = (config: BranchConfig) => Promise<PackageDB | undefined>
 export class Branch {
     private cached?: Promise<PackageDB>
 
@@ -18,7 +19,7 @@ export class Branch {
 
     constructor(
         public config: BranchConfig,
-        public fetchFunctions: ((config: BranchConfig) => Promise<PackageDB | undefined>)[] = []
+        public fetchFunctions: BranchFetchFunc[] = [Branch.fetchWeb]
     ) {}
 
     async fetch(): Promise<PackageDB> {

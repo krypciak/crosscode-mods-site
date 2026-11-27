@@ -1,5 +1,5 @@
 import { Branch } from './ccmoddb/branch'
-import { branches } from './ccmoddb/branch-list'
+import { getDefaultBranches } from './ccmoddb/branch-list'
 import { EditorView, basicSetup } from 'codemirror'
 import { Range, EditorState, StateEffect, StateField, type Extension } from '@codemirror/state'
 import { json } from '@codemirror/lang-json'
@@ -11,6 +11,8 @@ import { KeyValueStoreLocalStorage } from './cache'
 import type { GithubUserInfo, GithubRepoInfo } from './user-info'
 
 export const dbSelect = document.getElementById('db-select') as HTMLSelectElement
+
+const branches = getDefaultBranches([Branch.fetchWeb])
 
 export function getCurrentlySelectedBranch(): Branch {
     const branchName = dbSelect.value

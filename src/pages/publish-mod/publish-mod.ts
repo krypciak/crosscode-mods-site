@@ -33,8 +33,11 @@ import type {
     ModPublishRequestActPermissions,
     ModPublishRequestsRecord,
 } from '../../ccmoddb/mod-publish-request'
-import { branches } from '../../ccmoddb/branch-list'
+import { getDefaultBranches } from '../../ccmoddb/branch-list'
+import { Branch } from '../../ccmoddb/branch'
 import type { Unzipped } from 'fflate'
+
+const branches = getDefaultBranches([Branch.fetchWeb])
 
 const form = document.getElementById('publish-form') as HTMLFormElement
 const publishLayout = document.querySelector<HTMLDivElement>('.publish-layout')!
