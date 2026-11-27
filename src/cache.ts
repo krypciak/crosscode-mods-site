@@ -83,7 +83,7 @@ export class KeyValueStoreInMemory<K, V> implements KeyValueStore<K, V> {
 export class KeyValueStoreLocalStorage<K extends string, V> implements KeyValueStore<K, V> {
     private keys = new Set<K>()
 
-    constructor(private ttlMs: number) {}
+    constructor(private ttlMs: number = 0) {}
 
     set(key: K, value: V) {
         localStorage.setItem(key, JSON.stringify({ storedAt: Date.now(), value: JSON.stringify(value) }))
@@ -95,7 +95,7 @@ export class KeyValueStoreLocalStorage<K extends string, V> implements KeyValueS
         if (!str) return undefined
         const json = JSON.parse(str)
 
-        if (Date.now() - json.storedAt >= this.ttlMs) {
+        if (this.ttlMs > 0 && Date.now() - json.storedAt >= this.ttlMs) {
             this.delete(key)
             return undefined
         }
