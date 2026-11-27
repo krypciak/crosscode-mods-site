@@ -1,0 +1,28 @@
+@font-face {
+    font-family: 'c2dl-iconic';
+    src:
+        local('c2dl-iconic'),
+        url('https://storage.c2dl.info/assets/fonts/c2dl-iconic/v2_0_0/c2dl-iconic.woff2') format('woff2'),
+        url('https://storage.c2dl.info/assets/fonts/c2dl-iconic/v2_0_0/c2dl-iconic.woff') format('woff'),
+        url('https://storage.c2dl.info/assets/fonts/c2dl-iconic/v2_0_0/c2dl-iconic.ttf') format('truetype');
+}
+
+/* download-icon */
+.c2dl-download-icon {
+    font-family: 'c2dl-iconic' !important;
+    font-size: 20px;
+}
+
+.c2dl-download-icon:before {
+    content: '\ea01';
+}
+
+/* github-icon */
+.c2dl-github-icon {
+    font-family: 'c2dl-iconic' !important;
+    font-size: 20px;
+}
+
+.c2dl-github-icon:before {
+    content: '\ea07';
+}

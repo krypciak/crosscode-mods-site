@@ -1,4 +1,5 @@
 import '../../main'
+import '../editor.css'
 import { Editor, Console } from '../../ui-common'
 import { FAIL_SYM } from '../../colors-and-symbols'
 import { unzipSync } from 'fflate'

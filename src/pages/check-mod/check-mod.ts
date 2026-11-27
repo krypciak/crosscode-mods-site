@@ -1,4 +1,5 @@
 import '../../main'
+import '../editor.css'
 import { dbSelect, Editor, Console, fillDbSelectWithOptions, getCurrentlySelectedBranch } from '../../ui-common'
 import { getCCModJsonFileFromUnzippedModArchive, unzipModArchive } from '../../ccmoddb/zip'
 import { FAIL_SYM, PASS_SYM } from '../../colors-and-symbols'

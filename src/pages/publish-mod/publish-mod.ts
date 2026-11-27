@@ -1,4 +1,5 @@
 import '../../main'
+import '../editor.css'
 import './publish-mod-style.css'
 import { getGithubToken, isLoggedIn } from '../../auth'
 import {
@@ -11,7 +12,7 @@ import {
     githubUserInfoCache,
 } from '../../ui-common'
 import { getCCModJsonFileFromUnzippedModArchive, unzipModArchive } from '../../ccmoddb/zip'
-import type { LocalizedString, PkgCCMod } from 'ccmoddb/build/src/types'
+import type { PkgCCMod } from 'ccmoddb/build/src/types'
 import { getUserInfo, isUserAdmin } from '../../user-info'
 import { getErrorMessage } from '../../error-msg'
 import { ccmodCheck } from '../../ccmoddb/ccmod-check'
@@ -36,6 +37,8 @@ import type {
 import { getDefaultBranches } from '../../ccmoddb/branch-list'
 import { Branch } from '../../ccmoddb/branch'
 import type { Unzipped } from 'fflate'
+import { getHtmlFromCrosscodeText } from '../../ccmoddb/colored-text'
+import { getStringFromLocalisedString } from 'ccmoddb/build/src/api'
 
 const branches = getDefaultBranches([Branch.fetchWeb])
 
@@ -253,7 +256,7 @@ function createRequestCard(
 
     const title = document.createElement('strong')
     title.className = 'request-card-title'
-    title.textContent = getLocalizedString(request.ccmod.title) ?? request.ccmod.id
+    title.innerHTML = getHtmlFromCrosscodeText(request.ccmod.title ?? request.ccmod.id)
 
     const header = document.createElement('span')
     header.className = 'request-card-header'
@@ -295,7 +298,7 @@ function createModIcon(request: ModPublishRequest): HTMLImageElement {
     const img = document.createElement('img')
     img.className = 'request-card-icon'
     img.src = request.modIconUrl || DEFAULT_MOD_ICON_URL
-    img.alt = (getLocalizedString(request.ccmod.title) ?? request.ccmod.id) + ' icon'
+    img.alt = getStringFromLocalisedString(request.ccmod.title ?? request.ccmod.id) + ' icon'
     img.loading = 'lazy'
     img.decoding = 'async'
 
@@ -399,12 +402,6 @@ function formatRequestDate(timestamp: number): string {
         hour: '2-digit',
         minute: '2-digit',
     })
-}
-
-function getLocalizedString(value: LocalizedString | undefined): string | undefined {
-    if (value == undefined) return
-    if (typeof value == 'string') return value
-    return value['en_US'] ?? Object.values(value)[0]
 }
 
 async function onModPublishRequestAction(request: ModPublishRequest, actionType: ModPublishRequestActionType) {

@@ -1,0 +1,81 @@
+/* editor css */
+/* pages with a full-height editor: the page itself never grows, the editor scrolls */
+#app.editor-page {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#app.editor-page #main-content {
+    min-height: 0;
+    overflow-y: auto;
+}
+
+/* keep the main editor visible on short viewports, shrinking the console first */
+#app.editor-page .panels {
+    min-height: 200px;
+}
+
+#app.editor-page .console-section {
+    flex: 0 1 320px;
+    min-height: 100px;
+}
+
+.panels {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    gap: 0 12px;
+}
+
+.panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.console-section {
+    padding: 4px 0px;
+    flex: 0 0 320px;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+}
+
+.console-section .editor-mount {
+    flex: 1;
+    min-height: 0;
+}
+
+.editor-mount {
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.editor-mount .cm-editor {
+    height: 100%;
+    min-width: 0;
+}
+
+.editor-mount .cm-scroller {
+    overflow-x: auto;
+}
+
+.panel .editor-mount {
+    flex: 1;
+    min-height: 0;
+}
+
+.row {
+    margin-top: 4px;
+    display: flex;
+    gap: 4px;
+}

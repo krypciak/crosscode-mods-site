@@ -11,6 +11,14 @@
         "server": "bun run src/server/server.ts"
     },
     "dependencies": {
+        "ccmoddb": "CCDirectLink/CCModDB",
+        "crosscode-typedef-inserter": "krypciak/crosscode-typedef-inserter",
+        "fflate": "^0.8.3",
+        "fuzzysort": "^4.0.2"
+    },
+    "devDependencies": {
+        "typescript": "~6.0.3",
+        "vite": "^8.3.5",
         "@codemirror/lang-javascript": "^6.2.5",
         "@codemirror/lang-json": "^6.0.2",
         "@codemirror/state": "^6.7.6",
@@ -19,15 +27,8 @@
         "@octokit/types": "^18.0.0",
         "@types/bun": "^1.4.4",
         "@types/node": "^26.6.6",
-        "ccmoddb": "CCDirectLink/CCModDB",
-        "codemirror": "^6.0.2",
-        "crosscode-typedef-inserter": "krypciak/crosscode-typedef-inserter",
-        "fflate": "^0.8.3",
         "semver": "^7.8.6",
-        "vite-plugin-node-polyfills": "^0.28.0"
-    },
-    "devDependencies": {
-        "typescript": "~6.0.3",
-        "vite": "^8.3.5"
+        "vite-plugin-node-polyfills": "^0.28.0",
+        "codemirror": "^6.0.2"
     }
 }
