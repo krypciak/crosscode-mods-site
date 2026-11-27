@@ -33,7 +33,7 @@ import type {
     ModPublishRequestActPermissions,
     ModPublishRequestsRecord,
 } from '../../ccmoddb/mod-publish-request'
-import { branches } from '../../ccmoddb/branch'
+import { branches } from '../../ccmoddb/branch-list'
 import type { Unzipped } from 'fflate'
 
 const form = document.getElementById('publish-form') as HTMLFormElement

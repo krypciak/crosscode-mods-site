@@ -1,4 +1,5 @@
-import { Branch, branches } from './ccmoddb/branch'
+import { Branch } from './ccmoddb/branch'
+import { branches } from './ccmoddb/branch-list'
 import { EditorView, basicSetup } from 'codemirror'
 import { Range, EditorState, StateEffect, StateField, type Extension } from '@codemirror/state'
 import { json } from '@codemirror/lang-json'

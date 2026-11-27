@@ -1,5 +1,5 @@
 import { KeyValueStoreInMemory } from '../cache'
-import { branches } from '../ccmoddb/branch'
+import { branches } from '../ccmoddb/branch-list'
 import { ccmodCheck } from '../ccmoddb/ccmod-check'
 import {
     ccmodModPublishCheck,

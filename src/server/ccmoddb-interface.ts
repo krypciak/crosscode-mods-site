@@ -1,5 +1,6 @@
 import { stat, writeFile } from 'fs/promises'
-import { Branch, branches } from '../ccmoddb/branch'
+import { Branch } from '../ccmoddb/branch'
+import { branches } from '../ccmoddb/branch-list'
 import { $ } from 'bun'
 import type { InputLocation, InputLocations, PackageDB } from 'ccmoddb/build/src/types'
 import type { ModPublishRequest } from '../ccmoddb/mod-publish-request'
@@ -11,9 +12,11 @@ for (const branchName in branches) {
     if (!branchTokens[branchName]) console.warn('warn: branch', branchName, 'has no github token configured')
 }
 
-Branch.fetch = async config => {
-    await setupRepoIfNecessary()
-    return JSON.parse(await readGit(config.branch, 'npDatabase.json'))
+for (const branch of Object.values(branches)) {
+    branch.fetchFunctions.unshift(async config => {
+        await setupRepoIfNecessary()
+        return JSON.parse(await readGit(config.branch, 'npDatabase.json'))
+    })
 }
 
 const repoDir = './CCModDB'
