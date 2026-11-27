@@ -2,6 +2,7 @@ import type { PkgCCMod } from 'ccmoddb/build/src/types'
 import type { GithubUserInfo } from '../user-info'
 import type { Branch } from './branch'
 import { gt } from 'semver'
+import { PackageDbCollection } from './package-db-collection'
 
 export interface ModPublishRequest {
     requestId: number
@@ -36,7 +37,9 @@ export async function ccmodModPublishCheck({
     const hasPermission = await hasPermissionToSendModPublishRequest({ ccmod, userInfo, isAdmin })
     if (!hasPermission) throw new Error('user has no permission to publish this ccmod')
 
-    const highestVersionPackage = await branch.getHighestVersionPackageAvailable(ccmod.id)
+    const highestVersionPackage = new PackageDbCollection(await branch.getDbs()).getHighestVersionPackageAvailable(
+        ccmod.id
+    )
     if (highestVersionPackage && !gt(ccmod.version!, highestVersionPackage.metadataCCMod!.version)) {
         throw new Error(
             `did you forget to bump the version? ` +
