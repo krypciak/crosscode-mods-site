@@ -6,20 +6,38 @@ export interface KeyValueStore<K, V> {
 }
 
 export class KeyValueStoreHttpCache<K extends string, V> implements KeyValueStore<K, V> {
-    constructor(private cacheKey: string) {}
+    constructor(
+        private cacheKey: string,
+        private ttlMs: number = 0
+    ) {}
+
+    private static storedAtHeaderName = 'X-Stored-At'
 
     async set(key: K, value: V) {
         const cache = await caches.open(this.cacheKey)
         const response = new Response(new Blob([JSON.stringify(value)]), {
-            headers: { 'Content-Type': 'text/plain' },
+            headers: {
+                'Content-Type': 'text/plain',
+            },
         })
+        if (this.ttlMs > 0) {
+            response.headers.set(KeyValueStoreHttpCache.storedAtHeaderName, `${Date.now()}`)
+        }
         await cache.put(key, response)
     }
 
     async get(key: K): Promise<V | undefined> {
         const cache = await caches.open(this.cacheKey)
         const response = await cache.match(key)
-        return response ? response.json() : undefined
+        if (!response) return
+        if (this.ttlMs > 0) {
+            const storedAt = response.headers.get(KeyValueStoreHttpCache.storedAtHeaderName)
+            if (Date.now() - Number(storedAt ?? '0') >= this.ttlMs) {
+                await this.delete(key)
+                return
+            }
+        }
+        return response.json()
     }
 
     async delete(key: K): Promise<void> {
@@ -46,7 +64,7 @@ export class KeyValueStoreInMemory<K, V> implements KeyValueStore<K, V> {
         if (!entry) return undefined
 
         if (performance.now() - entry.storedAt >= this.ttlMs) {
-            this.cache.delete(key)
+            this.delete(key)
             return undefined
         }
 
@@ -78,7 +96,7 @@ export class KeyValueStoreLocalStorage<K extends string, V> implements KeyValueS
         const json = JSON.parse(str)
 
         if (Date.now() - json.storedAt >= this.ttlMs) {
-            localStorage.removeItem(key)
+            this.delete(key)
             return undefined
         }
         this.keys.add(key)
