@@ -17,6 +17,10 @@ export class Branch {
         return (await res.json()) as PackageDB
     }
 
+    public static configToName(config: BranchConfig): string {
+        return '@' + config.owner + '/' + config.repoName + '/' + config.branch
+    }
+
     constructor(
         public config: BranchConfig,
         public fetchFunctions: BranchFetchFunc[] = [Branch.fetchWeb]
@@ -47,6 +51,6 @@ export class Branch {
     }
 
     getName() {
-        return '@' + this.config.owner + '/' + this.config.repoName + '/' + this.config.branch
+        return Branch.configToName(this.config)
     }
 }
