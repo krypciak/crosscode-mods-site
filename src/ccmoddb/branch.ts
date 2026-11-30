@@ -10,8 +10,8 @@ export type BranchFetchFunc = (config: BranchConfig) => Promise<PackageDB | unde
 export class Branch {
     private cached?: Promise<PackageDB>
 
-    static async fetchWeb(config: BranchConfig): Promise<PackageDB> {
-        const res = await fetch(this.npDatabaseUrl(config))
+    static async fetchWeb(config: BranchConfig, cache?: RequestCache): Promise<PackageDB> {
+        const res = await fetch(Branch.npDatabaseUrl(config), { cache })
         if (!res.ok) throw new Error(`Failed to fetch ${config.branch}: ${res.status}`)
         return (await res.json()) as PackageDB
     }
@@ -22,11 +22,11 @@ export class Branch {
     }
 
     static npDatabaseUrl(config: BranchConfig): string {
-        return `${this.baseUrl(config)}/npDatabase.json`
+        return `${Branch.baseUrl(config)}/npDatabase.json`
     }
 
     static iconUrl(config: BranchConfig, modId: string) {
-        return `${this.baseUrl(config)}/icons/${modId}.png`
+        return `${Branch.baseUrl(config)}/icons/${modId}.png`
     }
 
     public static configToName(config: BranchConfig): string {

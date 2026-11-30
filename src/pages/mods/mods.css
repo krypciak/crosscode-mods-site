@@ -230,9 +230,6 @@
     color: var(--link-hover-color);
 }
 
-.c2dl-changelog-icon {
-}
-
 @media screen and (max-width: 839px) {
     .mods-toolbar,
     #mod-list {

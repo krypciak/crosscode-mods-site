@@ -2,7 +2,7 @@ import '../../main'
 import '../c2dl-font.css'
 import './mods.css'
 import type { PackageDB, ValidPkgCCMod } from 'ccmoddb/build/src/types'
-import { KeyValueStoreHttpCache, KeyValueStoreLocalStorage } from '../../cache'
+import { KeyValueStoreLocalStorage } from '../../cache'
 import { Branch } from '../../ccmoddb/branch'
 import { getDefaultBranches } from '../../ccmoddb/branch-list'
 import { PackageDbCollection, type PackageWithDB } from '../../ccmoddb/package-db-collection'
@@ -15,24 +15,7 @@ const modListContainer = document.getElementById('mod-list') as HTMLDivElement
 const branchSelectContainer = document.getElementById('branch-select') as HTMLDivElement
 const sortTypeSelect = document.getElementById('sort-select') as HTMLSelectElement
 
-const packageDbCache = new KeyValueStoreHttpCache<string, PackageDB>(
-    'package-db-cache',
-    1000 * 60 * 60 * 24 /* 1 day */
-)
-
-const allBranches = getDefaultBranches([
-    async config => {
-        const cacheKey = Branch.configToName(config)
-        const db = await packageDbCache.get(cacheKey)
-        return db
-    },
-    async config => {
-        const cacheKey = Branch.configToName(config)
-        const db = await Branch.fetchWeb(config)
-        void packageDbCache.set(cacheKey, db)
-        return db
-    },
-])
+const allBranches = getDefaultBranches([Branch.fetchWeb])
 
 /* branch select */
 const enabledBranchesStore = new KeyValueStoreLocalStorage<'mod-list-enabled-branches', Record<string, boolean>>()
@@ -98,12 +81,7 @@ const entryCardCache = new Map<PackageWithDB, HTMLElement>()
 searchBar.addEventListener('input', () => updateEntryList())
 updateEntryList()
 
-async function refetchBranches() {
-    await packageDbCache.clear()
-    for (const branch of Object.values(allBranches)) branch.clearCache()
-    location.reload()
-}
-
+/* entry functions */
 async function createCollection(branches: Branch[]) {
     const dbs = await Promise.all(
         branches.map(async branch => {
