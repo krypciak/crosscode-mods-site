@@ -33,6 +33,36 @@
                 <section id="mod-list"></section>
             </section>
         </main>
+        <dialog
+            id="download-warning"
+            class="download-warning"
+            aria-labelledby="download-warning-title"
+            aria-describedby="download-warning-text"
+        >
+            <div class="download-warning-content">
+                <h2 id="download-warning-title">Download mod</h2>
+                <p id="download-warning-text">
+                    Warning: the preferred way to download mods is through the mod CCModManager, the mod manager bundled with
+                    the CCLoader2 mod loader.
+                </p>
+                <label class="download-warning-remember">
+                    <input type="checkbox" id="download-warning-remember" />
+                    Don't show this warning again
+                </label>
+                <div class="download-warning-actions">
+                    <a
+                        id="download-warning-download"
+                        class="download-warning-primary"
+                        href=""
+                        target="_blank"
+                        rel="noopener"
+                        >🔗 Direct download anyways</a
+                    >
+                    <a href="https://wiki.c2dl.info/CCLoader" target="_blank" rel="noopener">🔗 CCLoader2 install instructions</a>
+                    <button type="button" id="download-warning-close">Close</button>
+                </div>
+            </div>
+        </dialog>
         <!--shared-speculationrules-->
         <script type="module" src="./mods/mods.ts"></script>
     </body>

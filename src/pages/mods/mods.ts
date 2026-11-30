@@ -9,6 +9,7 @@ import { PackageDbCollection, type PackageWithDB } from '../../ccmoddb/package-d
 import { fuzzySearchMods } from '../../ccmoddb/mod-fuzzy-search'
 import { getHtmlFromCrosscodeText } from '../../ccmoddb/colored-text'
 import { getStringFromLocalisedString } from 'ccmoddb/build/src/api'
+import { setupDownloadWarning } from './download-warning'
 
 const searchBar = document.getElementById('search-bar') as HTMLInputElement
 const modListContainer = document.getElementById('mod-list') as HTMLDivElement
@@ -80,6 +81,9 @@ const entryCardCache = new Map<PackageWithDB, HTMLElement>()
 
 searchBar.addEventListener('input', () => updateEntryList())
 updateEntryList()
+
+/* download warning */
+setupDownloadWarning(modListContainer)
 
 /* entry functions */
 async function createCollection(branches: Branch[]) {
@@ -236,7 +240,9 @@ function createPackageCard({ db, pkg }: PackageWithDB): HTMLElement {
     links.append(createLinkButton(ccmod.repository, `Repository (${ccmod.id})`, 'c2dl-github-icon'))
 
     if (pkg.installation[0]) {
-        links.append(createLinkButton(pkg.installation[0].url, `Download (${ccmod.id})`, 'c2dl-download-icon'))
+        const downloadLink = createLinkButton(pkg.installation[0].url, `Download (${ccmod.id})`, 'c2dl-download-icon')
+        downloadLink.classList.add('c2dl-download-link')
+        links.append(downloadLink)
     }
 
     if (pkg.releasePages?.[0]) {

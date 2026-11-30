@@ -230,6 +230,108 @@
     color: var(--link-hover-color);
 }
 
+/* download warning dialog */
+.download-warning {
+    width: min(564px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    padding: 0;
+    color: var(--base-color);
+    background: var(--base-background);
+    border: 1px solid var(--entrylist-description-foreground);
+    border-radius: 3px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.download-warning::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.download-warning-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+}
+
+.download-warning h2 {
+    margin: 0;
+    font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.download-warning p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--entrylist-description-foreground);
+}
+
+.download-warning-remember {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.download-warning-remember input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: var(--link-color);
+    cursor: pointer;
+}
+
+.download-warning-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.download-warning-actions button,
+.download-warning-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--link-color);
+    background: none;
+    border: 1px solid var(--entrylist-description-foreground);
+    border-radius: 3px;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        color 0.1s cubic-bezier(0.4, 0, 0.2, 1),
+        background-color 0.1s cubic-bezier(0.4, 0, 0.2, 1),
+        border-color 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.download-warning-actions button:hover,
+.download-warning-actions a:hover {
+    color: var(--link-hover-color);
+    background: var(--link-hover-background);
+    border-color: var(--link-hover-background);
+    text-decoration: none;
+}
+
+.download-warning-primary {
+    color: var(--link-hover-color);
+    background: var(--link-hover-background);
+    border-color: var(--link-hover-background);
+}
+
 @media screen and (max-width: 839px) {
     .mods-toolbar,
     #mod-list {
