@@ -1,5 +1,6 @@
 import '../../main'
 import '../c2dl-font.css'
+import './mods.css'
 import type { PackageDB, ValidPkgCCMod } from 'ccmoddb/build/src/types'
 import { KeyValueStoreHttpCache, KeyValueStoreLocalStorage } from '../../cache'
 import { Branch } from '../../ccmoddb/branch'
@@ -172,64 +173,116 @@ function getPackageCard(entry: PackageWithDB): HTMLElement {
     return card
 }
 
+/* DISCLAMER: styling vibe coded */
 function createPackageCard({ db, pkg }: PackageWithDB): HTMLElement {
     const ccmod = pkg.metadataCCMod!
     const card = document.createElement('div')
+    card.className = 'c2dl-list-entry'
 
     const icon = document.createElement('img')
+    icon.className = 'c2dl-entry-icon'
+    icon.alt = ''
+    icon.loading = 'lazy'
+    icon.decoding = 'async'
     if (ccmod.icons?.['24']) {
         const branch = dbToBranch.get(db)!
         icon.src = Branch.iconUrl(branch.config, ccmod.id)
     } else {
         icon.src = '/default-mod-icon.png'
     }
+    icon.onerror = () => {
+        icon.onerror = null
+        icon.src = '/default-mod-icon.png'
+    }
 
-    const title = document.createElement('strong')
-    title.className = 'request-card-title'
+    const entry = document.createElement('div')
+    entry.className = 'c2dl-entry'
+
+    const content = document.createElement('div')
+    content.className = 'c2dl-entry-content'
+
+    const name = document.createElement('span')
+    name.className = 'c2dl-entry-name'
+
+    const title = document.createElement('span')
+    title.className = 'c2dl-entry-title'
     title.innerHTML = getHtmlFromCrosscodeText(ccmod.title ?? ccmod.id, { stripColors: true })
 
     const version = document.createElement('span')
-    version.className = 'request-card-version'
+    version.className = 'c2dl-entry-version'
     version.textContent = ccmod.version
 
     const authors = document.createElement('span')
+    authors.className = 'c2dl-entry-authors'
     authors.textContent = typeof ccmod.authors === 'string' ? ccmod.authors : ccmod.authors?.join(', ')
 
+    const stars = document.createElement('span')
+    stars.className = 'c2dl-entry-stars'
+    stars.textContent = String(pkg.stars ?? 0)
+
+    name.append(title, ' (', version, ') by ', authors, ' (⭐', stars, ')')
+
+    const codename = document.createElement('span')
+    codename.className = 'c2dl-entry-codename'
+    codename.textContent = `(${ccmod.id})`
+
     const description = document.createElement('span')
+    description.className = 'c2dl-entry-description'
     description.innerHTML = getHtmlFromCrosscodeText(ccmod.description)
 
-    const stars = document.createElement('span')
-    stars.textContent = `⭐ ${pkg.stars ?? 0}`
+    content.append(name, codename, description)
+
+    const tagList = ccmod.tags?.filter(tag => tag !== 'externaltool') ?? []
+    if (tagList.length) {
+        const tags = document.createElement('span')
+        tags.className = 'c2dl-entry-tags'
+        tags.textContent = `Tags: ${tagList.join(', ')}`
+        content.append(tags)
+    }
 
     const date = document.createElement('span')
-    const dateStr = new Date(pkg.lastUpdateTimestamp ?? 0).toLocaleDateString('pl-PL', {
+    date.className = 'c2dl-entry-date'
+    const dateStr = new Date(pkg.lastUpdateTimestamp ?? 0).toLocaleDateString(undefined, {
         year: 'numeric',
         month: '2-digit',
         day: '2-digit',
     })
-    date.textContent = dateStr
+    date.textContent = `Updated ${dateStr}`
+    content.append(date)
 
-    const tags = document.createElement('tags')
-    tags.textContent = ccmod.tags?.join(', ') ?? ''
+    entry.append(content)
 
-    const changelogButton = document.createElement('button')
-    changelogButton.type = 'button'
-    changelogButton.title = 'Show changelog'
-    changelogButton.innerHTML = `Show changelog`
+    const links = document.createElement('div')
+    links.className = 'c2dl-entry-links'
 
-    const visitRepositoryButton = document.createElement('a')
-    visitRepositoryButton.className = 'c2dl-github-icon'
-    visitRepositoryButton.href = ccmod.repository
-    visitRepositoryButton.target = '_blank'
-    visitRepositoryButton.innerHTML = ``
+    links.append(createLinkButton(ccmod.repository, `Repository (${ccmod.id})`, 'c2dl-github-icon'))
 
-    const directDownloadButton = document.createElement('a')
-    directDownloadButton.className = 'c2dl-download-icon'
-    directDownloadButton.type = 'button'
-    directDownloadButton.href = pkg.installation[0].url
+    if (pkg.installation[0]) {
+        links.append(createLinkButton(pkg.installation[0].url, `Download (${ccmod.id})`, 'c2dl-download-icon'))
+    }
 
-    // prettier-ignore
-    card.append(icon, ' ', title, ' ', version, ' ', authors, ' ', description, ' ', stars, ' ', dateStr, ' ', tags, ' ', changelogButton, ' ', visitRepositoryButton, ' ', directDownloadButton)
+    if (pkg.releasePages?.[0]) {
+        links.append(
+            createLinkButton(pkg.releasePages[0].url, `Latest release page (${ccmod.id})`, 'c2dl-changelog-icon')
+        )
+    }
+
+    card.append(icon, entry, links)
 
     return card
+}
+
+function createLinkButton(href: string, title: string, iconClass: string): HTMLAnchorElement {
+    const link = document.createElement('a')
+    link.className = 'c2dl-data-link'
+    link.href = href
+    link.target = '_blank'
+    link.rel = 'noopener'
+    link.title = title
+
+    const icon = document.createElement('div')
+    icon.className = `c2dl-link-icon ${iconClass}`
+    link.append(icon)
+
+    return link
 }

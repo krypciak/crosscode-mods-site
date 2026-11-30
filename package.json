@@ -17,8 +17,6 @@
         "fuzzysort": "^4.0.2"
     },
     "devDependencies": {
-        "typescript": "~6.0.3",
-        "vite": "^8.3.5",
         "@codemirror/lang-javascript": "^6.2.5",
         "@codemirror/lang-json": "^6.0.2",
         "@codemirror/state": "^6.7.6",
@@ -27,8 +25,10 @@
         "@octokit/types": "^18.0.0",
         "@types/bun": "^1.4.4",
         "@types/node": "^26.6.6",
+        "codemirror": "^6.0.2",
         "semver": "^7.8.6",
-        "vite-plugin-node-polyfills": "^0.28.0",
-        "codemirror": "^6.0.2"
+        "typescript": "~6.0.3",
+        "vite": "^8.3.5",
+        "vite-plugin-node-polyfills": "^0.28.0"
     }
 }

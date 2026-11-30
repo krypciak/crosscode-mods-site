@@ -47,6 +47,9 @@
     --header-color: rgb(25, 25, 25);
     --header-background: rgb(205, 230, 245);
 
+    --entrylist-foreground: rgb(25, 25, 25);
+    --entrylist-description-foreground: rgba(25, 25, 25, 0.6);
+
     color-scheme: light dark;
 }
 
@@ -61,6 +64,9 @@
 
         --header-color: rgb(190, 190, 200);
         --header-background: rgba(25, 25, 25);
+
+        --entrylist-foreground: rgb(210, 210, 220);
+        --entrylist-description-foreground: rgba(210, 210, 220, 0.7);
     }
 }
 

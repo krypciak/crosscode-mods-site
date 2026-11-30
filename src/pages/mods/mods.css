@@ -1,0 +1,271 @@
+/* DISCLAMER: styling vibe coded */
+
+/* mods page: match the width of c2dl's dataentry pages */
+.mods-toolbar,
+#mod-list {
+    width: 70%;
+    max-width: 1000px;
+    margin-inline: auto;
+}
+
+.mods-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 8px;
+}
+
+.mods-top-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mods-filter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mods-filter-label {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--entrylist-description-foreground);
+}
+
+/* search box */
+#search-bar {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 36px;
+    padding: 0 12px;
+    font: inherit;
+    color: var(--base-color);
+    background: var(--base-background);
+    border: 1px solid var(--entrylist-description-foreground);
+    border-radius: 3px;
+    transition:
+        border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#search-bar::placeholder {
+    color: var(--entrylist-description-foreground);
+}
+
+#search-bar:focus {
+    outline: none;
+    border-color: var(--link-color);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--link-color) 25%, transparent);
+}
+
+/* branch checkboxes */
+#branch-select {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    min-height: 36px;
+}
+
+#branch-select > div {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#branch-select input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: var(--link-color);
+    cursor: pointer;
+}
+
+#branch-select label {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--base-color);
+    cursor: pointer;
+}
+
+/* sort select */
+#sort-select {
+    flex: 0 0 auto;
+    min-width: 160px;
+    height: 36px;
+    padding: 0 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--base-color);
+    background: var(--base-background);
+    border: 1px solid var(--entrylist-description-foreground);
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+#sort-select:focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: 1px;
+}
+
+#mod-list {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 8px;
+}
+
+/* c2dl mod list entry (see c2dl-web/resources/sass/elements/entryList.scss) */
+.c2dl-list-entry {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    min-height: 48px;
+    padding: 16px;
+    font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+    font-size: 16px;
+    color: var(--entrylist-foreground);
+    box-sizing: border-box;
+}
+
+/* mod icons are 24x24; render them at an exact 4x integer scale */
+.c2dl-entry-icon {
+    flex: 0 0 auto;
+    width: 96px;
+    height: 96px;
+    margin-right: 16px;
+    image-rendering: pixelated;
+    object-fit: contain;
+}
+
+.c2dl-entry {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    /* zero basis keeps the entry on the icon's line instead of wrapping below it */
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0.04em;
+}
+
+.c2dl-entry-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.c2dl-entry-name {
+    display: block;
+}
+
+.c2dl-entry-description,
+.c2dl-entry-codename,
+.c2dl-entry-tags,
+.c2dl-entry-date {
+    display: block;
+    padding: 0;
+    font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0;
+    color: var(--entrylist-description-foreground);
+}
+
+.c2dl-entry-codename,
+.c2dl-entry-authors,
+.c2dl-entry-tags {
+    font-style: italic;
+}
+
+.c2dl-entry-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex: 0 0 auto;
+    margin-left: 16px;
+}
+
+.c2dl-data-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    min-width: 36px;
+    padding: 0;
+    margin: 0.2em;
+    border-radius: 2px;
+    text-decoration: none;
+    transition:
+        box-shadow 0.2s cubic-bezier(0.4, 0, 1, 1),
+        background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.c2dl-link-icon {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    color: var(--link-color);
+    transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.c2dl-changelog-icon {
+    background-color: currentColor;
+    -webkit-mask: url('/changelog-icon.svg') center / contain no-repeat;
+    mask: url('/changelog-icon.svg') center / contain no-repeat;
+}
+
+.c2dl-data-link:hover .c2dl-link-icon {
+    color: var(--link-hover-color);
+}
+
+.c2dl-changelog-icon {
+}
+
+@media screen and (max-width: 839px) {
+    .mods-toolbar,
+    #mod-list {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .mods-top-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #sort-select {
+        width: 100%;
+    }
+
+    .c2dl-list-entry {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+
+    .c2dl-entry-links {
+        flex-basis: 100%;
+        justify-content: flex-end;
+        margin-left: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #search-bar,
+    .c2dl-data-link,
+    .c2dl-link-icon {
+        transition: none;
+    }
+}

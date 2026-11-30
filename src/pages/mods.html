@@ -11,15 +11,20 @@
         <main id="app">
             <!--shared-header-->
             <section id="main-content">
-                <input type="text" id="search-bar" />
-                <section id="branch-select"></section>
-
-                <label for="sort-select">Sort</label>
-                <select id="sort-select">
-                    <option value="name">Name</option>
-                    <option value="stars">Stars</option>
-                    <option value="date">Last updated</option>
-                </select>
+                <div class="mods-toolbar">
+                    <div class="mods-top-row">
+                        <input type="text" id="search-bar" placeholder="Search mods by title, author, tags, id, description, version…" aria-label="Search mods" />
+                        <select id="sort-select" aria-label="Sort">
+                            <option value="date">Last updated</option>
+                            <option value="stars">Stars</option>
+                            <option value="name">Name</option>
+                        </select>
+                    </div>
+                    <div class="mods-filter">
+                        <span class="mods-filter-label">Branches</span>
+                        <div id="branch-select"></div>
+                    </div>
+                </div>
                 <section id="mod-list"></section>
             </section>
         </main>
