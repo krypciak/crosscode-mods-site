@@ -1,11 +1,25 @@
 <!-- shared header -->
 <header>
-    <nav class="page-nav">
-        <a href="/mods">Mods</a>
-        <a href="/publish-mod">Publish mod</a>
-        <a href="/check-mod">Check ccmod.json</a>
-        <a href="/format-code">Format code &amp; inject types</a>
-    </nav>
+    <div class="page-nav-wrap">
+        <button
+            id="page-nav-toggle"
+            class="page-nav-toggle"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="page-nav"
+        >
+            <span class="page-nav-toggle-bar"></span>
+            <span class="page-nav-toggle-bar"></span>
+            <span class="page-nav-toggle-bar"></span>
+        </button>
+        <nav class="page-nav" id="page-nav">
+            <a href="/mods">Mods</a>
+            <a href="/publish-mod">Publish mod</a>
+            <a href="/check-mod">Check ccmod.json</a>
+            <a href="/format-code">Format code &amp; inject types</a>
+        </nav>
+    </div>
     <div class="github-user">
         <a id="githubLoginLogoutLink" href="">Login with GitHub</a>
         <span id="githubUsername"></span>

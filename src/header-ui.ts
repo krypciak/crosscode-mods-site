@@ -10,6 +10,30 @@ const githubLoginLogoutLink = document.getElementById('githubLoginLogoutLink') a
 const githubUsername = document.getElementById('githubUsername') as HTMLSpanElement
 const githubAvatar = document.getElementById('githubAvatar') as HTMLImageElement
 
+const pageNavToggle = document.getElementById('page-nav-toggle')
+const pageNav = document.getElementById('page-nav')
+
+if (pageNavToggle instanceof HTMLButtonElement && pageNav instanceof HTMLElement) {
+    const setPageNavOpen = (open: boolean) => {
+        pageNav.classList.toggle('open', open)
+        pageNavToggle.setAttribute('aria-expanded', String(open))
+    }
+
+    pageNavToggle.onclick = () => setPageNavOpen(pageNavToggle.getAttribute('aria-expanded') !== 'true')
+
+    document.addEventListener('click', event => {
+        if (!pageNav.classList.contains('open') || !(event.target instanceof Node)) return
+        if (pageNav.contains(event.target) || pageNavToggle.contains(event.target)) return
+        setPageNavOpen(false)
+    })
+
+    document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !pageNav.classList.contains('open')) return
+        setPageNavOpen(false)
+        pageNavToggle.focus()
+    })
+}
+
 // pages are served with clean urls (`/check-mod` -> `check-mod.html`),
 // but `/check-mod.html` still works when hit directly
 function normalizePath(pathname: string): string {
